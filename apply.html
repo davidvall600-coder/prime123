@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><body style="font-family:Arial;text-align:center;margin-top:100px">
+<h2>Apply Now</h2>
+<form id="f">
+<input id="name" placeholder="Full Name" required><br><br>
+<input id="email" placeholder="Email" required><br><br>
+<button>Submit</button>
+</form>
+
+<script>
+document.getElementById('f').onsubmit=async(e)=>{
+e.preventDefault();
+await fetch('/api/apply',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({
+name:name.value,email:email.value
+})
+});
+window.location='approval.html';
+}
+</script>
+</body></html>
